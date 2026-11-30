@@ -569,7 +569,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
                     chat_id=query.from_user.id,
                     file_id=file_id,
                     caption=f_caption,
-                    reply_markup=InlineKeyboardMarkup([
+                    reply_markup=InlineKeyboardMarkup(
                         [
                             InlineKeyboardButton("𝐌𝐄𝐃𝐈𝐀 𝐈𝐍𝐅𝐎", callback_data=f"mediainfo#{file_id}"),
                             InlineKeyboardButton("𝐒𝐄𝐀𝐑𝐂𝐇 𝐆𝐑𝐎𝐔𝐏", url="https://t.me/CinemaChatRoom")
