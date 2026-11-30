@@ -146,8 +146,8 @@ async def start(client, message):
                     file_id=msg.get("file_id"),
                     caption=f_caption,
                     reply_markup=InlineKeyboardMarkup([
-                        [InlineKeyboardButton("⚡ Jᴏɪɴ Oᴜʀ Gʀᴏᴜᴘ ⚡", url="https://t.me/CinemaChatRoom")],
-                        [InlineKeyboardButton("MEDIA INFO", callback_data=f"mediainfo#{msg.get('file_id', 'none')}")]
+                        [InlineKeyboardButton("⚡ 𝗝𝗢𝗜𝗡 𝗢𝗨𝗥 𝗚𝗥𝗢𝗨𝗣 ⚡", url="https://t.me/CinemaChatRoom")],
+                        [InlineKeyboardButton("𝗠𝗘𝗗𝗜𝗔 𝗜𝗡𝗙𝗢", callback_data=f"mediainfo#{msg.get('file_id', 'none')}")]
                     ]),
                     protect_content=msg.get('protect', False) or PROTECT_DM_FILES,
                 )
@@ -336,12 +336,10 @@ async def start(client, message):
         caption=f_caption,
         reply_markup=InlineKeyboardMarkup([
             [
-                InlineKeyboardButton("ᴊᴏɪɴ ɢʀᴏᴜᴘ", url="https://t.me/CinemaChatRoom"),
-                InlineKeyboardButton("ꜱʜᴀʀᴇ", url="https://t.me/share/url?url=https://t.me/CinemaChatRoom")
+                InlineKeyboardButton("𝐌𝐄𝐃𝐈𝐀 𝐈𝐍𝐅𝐎", callback_data=f"mediainfo#{file_id}")],
+                InlineKeyboardButton("𝐒𝐄𝐀𝐑𝐂𝐇 𝐆𝐑𝐎𝐔𝐏", url="https://t.me/CinemaChatRoom")
             ],
-            [InlineKeyboardButton("MEDIA INFO", callback_data=f"mediainfo#{file_id}")],
-            [InlineKeyboardButton("ꜱᴜᴘᴘᴏʀᴛ", url="https://t.me/CinemaRoom")]
-        ]),
+            ),
         protect_content=(pre in ('filep', 'checksubp')) or PROTECT_DM_FILES,
     )
 
@@ -435,7 +433,7 @@ async def delete_all_index(bot, message):
         'This will delete all indexed files.\nDo you want to continue??',
         reply_markup=InlineKeyboardMarkup(
             [
-                [InlineKeyboardButton(text="YES", callback_data="autofilter_delete")],
+                [InlineKeyboardButton(text="YES, DELETE", callback_data="autofilter_delete")],
                 [InlineKeyboardButton(text="CANCEL", callback_data="close_data")],
             ]
         ),
