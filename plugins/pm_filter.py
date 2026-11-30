@@ -571,15 +571,9 @@ async def cb_handler(client: Client, query: CallbackQuery):
                     caption=f_caption,
                     reply_markup=InlineKeyboardMarkup([
                         [
-                            InlineKeyboardButton("ᴊᴏɪɴ ɢʀᴏᴜᴘ", url="https://t.me/CinemaChatRoom"),
-                            InlineKeyboardButton("ꜱʜᴀʀᴇ", url="https://t.me/share/url?url=https://t.me/CinemaChatRoom")
-                        ],
-                        [
-                            InlineKeyboardButton("MEDIA INFO", callback_data=f"mediainfo#{file_id}"),
-                            InlineKeyboardButton("30s SAMPLE", callback_data=f"sample30#{file_id}")
-                        ],
-                        [InlineKeyboardButton("ꜱᴜᴘᴘᴏʀᴛ", url="https://t.me/CinemaRoom")]
-                    ]),
+                            InlineKeyboardButton("𝐌𝐄𝐃𝐈𝐀 𝐈𝐍𝐅𝐎", callback_data=f"mediainfo#{file_id}"),
+                            InlineKeyboardButton("𝐒𝐄𝐀𝐑𝐂𝐇 𝐆𝐑𝐎𝐔𝐏", url="https://t.me/CinemaChatRoom")
+                        ]),
                     protect_content=(ident == "filep") or PROTECT_DM_FILES
                 )
                 return await query.answer('Check PM, I have sent files in pm', show_alert=True)
@@ -639,11 +633,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             file_id=file_id,
             caption=f_caption,
             reply_markup=InlineKeyboardMarkup([
-                [
-                    InlineKeyboardButton("ᴊᴏɪɴ ɢʀᴏᴜᴘ", url="https://t.me/CinemaChatRoom"),
-                    InlineKeyboardButton("ꜱʜᴀʀᴇ", url="https://t.me/share/url?url=https://t.me/CinemaChatRoom")
-                ],
-                [InlineKeyboardButton("ꜱᴜᴘᴘᴏʀᴛ", url="https://t.me/CinemaRoom")]
+                [InlineKeyboardButton("𝐒𝐄𝐀𝐑𝐂𝐇 𝐆𝐑𝐎𝐔𝐏", url="https://t.me/CinemaChatRoom")]
             ]),
             protect_content=(ident == 'checksubp') or PROTECT_DM_FILES
         )
@@ -885,7 +875,7 @@ async def auto_filter(client, msg, spoll=False):
         if _pack_f:
             btn.append([
                 _make_search_file_button(
-                    f"📦 Full Season Pack [{get_size(_pack_f.file_size)}]",
+                    f"𝙵𝚄𝙻𝙻 𝚂𝙴𝙰𝚂𝙾𝙽 𝙿𝙰𝙲𝙺 [{get_size(_pack_f.file_size)}]",
                     _pack_f.file_id,
                     pre=pre,
                 )
@@ -976,7 +966,7 @@ async def auto_filter(client, msg, spoll=False):
             mins = max(1, round(active_sd_secs / 60))
             try:
                 notice_msg = await message.reply_text(
-                    f"⚠️ <b>Note:</b> Ye file/message <b>{mins} min</b> mein delete ho jayegi, forward/save kar lein.",
+                    f"⚠️ <b>𝐍𝐎𝐓𝐄:</b> 𝐓𝐇𝐈𝐒 𝐅𝐈𝐋𝐄/𝐕𝐈𝐃𝐄𝐎 𝐖𝐈𝐋𝐋 𝐁𝐄 𝐃𝐄𝐋𝐄𝐓𝐄𝐃 𝐈𝐍 <b>{mins} 𝐌𝐈𝐍.</b> 𝐏𝐋𝐄𝐀𝐒𝐄 𝐅𝐎𝐑𝐖𝐀𝐑𝐃 𝐈𝐓 𝐒𝐎𝐌𝐄𝐖𝐇𝐄𝐑𝐄 𝐒𝐀𝐅𝐄.",
                     parse_mode=enums.ParseMode.HTML,
                 )
             except Exception:
