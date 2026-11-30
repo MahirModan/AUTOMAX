@@ -267,16 +267,16 @@ def format_mediainfo_message(info: dict) -> str:
     a_lines = "\n".join(f"• {html.escape(str(x))}" for x in info["audio_list"]) if info["audio_list"] else "• None"
     s_lines = "\n".join(f"• {html.escape(str(x))}" for x in info["sub_list"]) if info["sub_list"] else "• None"
     return (
-        "🎬 <b>MediaInfo Details</b>\n\n"
-        f"📌 <b>Title:</b> <code>{html.escape(str(info['title']))}</code>\n"
-        f"📄 <b>File Name:</b> <code>{html.escape(str(info['file_name']))}</code>\n"
-        f"📦 <b>Container:</b> <code>{html.escape(str(info['container']))}</code>\n"
-        f"🎞 <b>Quality:</b> <code>{html.escape(str(info['quality']))}</code> (<code>{html.escape(str(info['resolution']))}</code>)\n"
-        f"🎥 <b>Video Codec:</b> <code>{html.escape(str(info['video_codec']))}</code>\n"
-        f"⏱ <b>Duration:</b> <code>{html.escape(str(info['duration']))}</code>\n"
-        f"💾 <b>Size:</b> <code>{html.escape(str(info['size']))}</code>\n\n"
-        f"🔊 <b>Audio Tracks:</b>\n{a_lines}\n\n"
-        f"💬 <b>Subtitles:</b>\n{s_lines}"
+        "🎬 <b>𝗠𝗘𝗗𝗜𝗔 𝗜𝗡𝗙𝗢 𝗗𝗘𝗧𝗔𝗜𝗟𝗦</b>\n\n"
+        f"» <b>𝚃𝙸𝚃𝙻𝙴:</b> <code>{html.escape(str(info['title']))}</code>\n"
+        f"» <b>𝙵𝙸𝙻𝙴 𝙽𝙰𝙼𝙴:</b> <code>{html.escape(str(info['file_name']))}</code>\n"
+        f"» <b>𝙲𝙾𝙽𝚃𝙰𝙸𝙽𝙴𝚁:</b> <code>{html.escape(str(info['container']))}</code>\n"
+        f"» <b>𝚀𝚄𝙰𝙻𝙸𝚃𝚈:</b> <code>{html.escape(str(info['quality']))}</code> (<code>{html.escape(str(info['resolution']))}</code>)\n"
+        f"» <b>𝚅𝙸𝙳𝙴𝙾 𝙲𝙾𝙳𝙴𝙲:</b> <code>{html.escape(str(info['video_codec']))}</code>\n"
+        f"» <b>𝙳𝚄𝚁𝙰𝚃𝙸𝙾𝙽:</b> <code>{html.escape(str(info['duration']))}</code>\n"
+        f"» <b>𝚂𝙸𝚉𝙴:</b> <code>{html.escape(str(info['size']))}</code>\n"
+        f"» <b>𝙰𝚄𝙳𝙸𝙾 Tracks:</b>\n{a_lines}\n"
+        f"» <b>𝚂𝚄𝙱𝚃𝙸𝚃𝙻𝙴𝚂:</b>\n{s_lines}"
     )
 
 
@@ -381,15 +381,15 @@ async def on_mediainfo_btn(client: Client, query):
 
         text = format_mediainfo_message(info)
         plain_dump = (
-            f"Title: {info['title']}\n"
-            f"File Name: {info['file_name']}\n"
-            f"Container: {info['container']}\n"
-            f"Quality: {info['quality']} ({info['resolution']})\n"
-            f"Video Codec: {info['video_codec']}\n"
-            f"Duration: {info['duration']}\n"
-            f"Size: {info['size']}\n"
-            f"Audio: {info['audio_summary']}\n"
-            f"Subtitles: {info['sub_summary']}\n"
+            f"𝚃𝙸𝚃𝙻𝙴: {info['title']}\n"
+            f"𝙵𝙸𝙻𝙴 𝙽𝙰𝙼𝙴: {info['file_name']}\n"
+            f"𝙲𝙾𝙽𝚃𝙰𝙸𝙽𝙴𝚁: {info['container']}\n"
+            f"𝚀𝚄𝙰𝙻𝙸𝚃𝚈: {info['quality']} ({info['resolution']})\n"
+            f"𝚅𝙸𝙳𝙴𝙾 𝙲𝙾𝙳𝙴𝙲: {info['video_codec']}\n"
+            f"𝙳𝚄𝚁𝙰𝚃𝙸𝙾𝙽: {info['duration']}\n"
+            f"𝚂𝙸𝚉𝙴: {info['size']}\n"
+            f"𝙰𝚄𝙳𝙸𝙾: {info['audio_summary']}\n"
+            f"𝚂𝚄𝙱𝚃𝙸𝚃𝙻𝙴𝚂: {info['sub_summary']}\n"
         )
         paste_url = await _upload_paste(plain_dump)
         markup = InlineKeyboardMarkup([[InlineKeyboardButton("🌐 Web URL", url=paste_url)]]) if paste_url else None
