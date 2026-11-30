@@ -70,7 +70,7 @@ AUTH_CHANNEL4 = _parse_ch_env('AUTH_CHANNEL4', None)
 AUTH_CHANNELS = [c for c in (AUTH_CHANNEL, AUTH_CHANNEL2, AUTH_CHANNEL3, AUTH_CHANNEL4) if c]
 
 # FSUB — Join Request Channels (up to 4 optional slots + unlimited live via bot commands)
-REQ_CHANNEL = _parse_ch_env("REQ_CHANNEL", "None")
+REQ_CHANNEL = _parse_ch_env("REQ_CHANNEL", "")
 REQ_CHANNEL2 = _parse_ch_env("REQ_CHANNEL2", None)
 REQ_CHANNEL3 = _parse_ch_env("REQ_CHANNEL3", None)
 REQ_CHANNEL4 = _parse_ch_env("REQ_CHANNEL4", None)
@@ -84,9 +84,9 @@ JOIN_REQS_DB4 = environ.get("JOIN_REQS_DB4", JOIN_REQS_DB)
 JOIN_REQS_DBS = [JOIN_REQS_DB, JOIN_REQS_DB2, JOIN_REQS_DB3, JOIN_REQS_DB4]
 
 # Self-delete settings
-SELF_DELETE = is_enabled(environ.get('SELF_DELETE', "False"), False)
+SELF_DELETE = is_enabled(environ.get('SELF_DELETE', "True"), True)
 SELF_DELETE_SECONDS = int(environ.get('SELF_DELETE_SECONDS', 300))
-SELF_DELETE_NOTICE = is_enabled(environ.get('SELF_DELETE_NOTICE', 'False'), False)
+SELF_DELETE_NOTICE = is_enabled(environ.get('SELF_DELETE_NOTICE', 'True'), True)
 
 # Others
 _log_ch = environ.get('LOG_CHANNEL', '-1001616955451').strip()
@@ -114,7 +114,7 @@ else:
     AUTOPOST_CHANNEL = None
 BACKUP_CHANNEL = environ.get('BACKUP_CHANNEL', 'https://t.me/CinemaRoom').strip()
 AUTOPOST_POSTER = is_enabled(environ.get('AUTOPOST_POSTER', 'True'), True)
-AUTOPOST_PROTECT = is_enabled(environ.get('AUTOPOST_PROTECT', 'False'), False)
+AUTOPOST_PROTECT = is_enabled(environ.get('AUTOPOST_PROTECT', 'True'), True)
 TMDB_API_KEY = environ.get('TMDB_API_KEY', 'ebc26f2b5b32b5600e93fc64f186d60d').strip()
 MELCOW_NEW_USERS = is_enabled((environ.get('MELCOW_NEW_USERS', "False")), False)
 PROTECT_CONTENT = is_enabled((environ.get('PROTECT_CONTENT', "False")), False)
