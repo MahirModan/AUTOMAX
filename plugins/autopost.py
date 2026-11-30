@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 _PENDING_POSTS = {}
 _PENDING_TASKS = {}
-_DEBOUNCE_SECONDS = 120.0
+_DEBOUNCE_SECONDS = 300.0
 _MANUAL_POST_DRAFTS = {}
 _AWAITING_CHANNEL_INPUT = {}
 _MEDIAINFO_SEMAPHORE = asyncio.Semaphore(5)
@@ -634,8 +634,8 @@ def _format_autopost_message(items: list) -> str:
         (first.get("mediainfo_info") or {}).get("title") or "Media"
     )
     lines = [
-        "<blockquote>𑁍 <b>NEW FILE ADDED.</b></blockquote>",
-        f"» <b>TITLE:</b> <code>{html.escape(str(title))}</code>",
+        "<blockquote>𑁍 <b>𝐍𝐄𝐖 𝐅𝐈𝐋𝐄 𝐀𝐃𝐃𝐄𝐃.</b></blockquote>",
+        f"» <b>𝐓𝐈𝐓𝐋𝐄:</b> <code>{html.escape(str(title))}</code>",
     ]
 
     if first.get("type") == "series":
@@ -669,14 +669,14 @@ def _format_autopost_message(items: list) -> str:
         lines.append(f"» <b>SEASON:</b> <code>{html.escape(season_text)}</code>")
 
     lines.extend([
-        f"» <b>QUALITY:</b> <code>{html.escape(quality_str)}</code>",
-        f"» <b>AUDIO:</b> <code>{html.escape(audio_str)}</code>",
-        f"» <b>SUBTITLES:</b> <code>{html.escape(subtitle_str)}</code>",
+        f"» <b>» 𝐐𝐔𝐀𝐋𝐈𝐓𝐘:</b> <code>{html.escape(quality_str)}</code>",
+        f"» <b>» 𝐀𝐔𝐃𝐈𝐎:</b> <code>{html.escape(audio_str)}</code>",
+        f"» <b>» 𝐒𝐔𝐁𝐓𝐈𝐓𝐋𝐄𝐒:</b> <code>{html.escape(subtitle_str)}</code>",
     ])
     for note in audio_missing:
-        lines.append(f"» <b>NOTE:</b> <code>{html.escape(note)}</code>")
+        lines.append(f"» <b>𝐍𝐎𝐓𝐄:</b> <code>{html.escape(note)}</code>")
     lines.append(
-        "<blockquote>⚡︎ <b>POWERED BY:</b> <a href='https://t.me/CinemaRoom'><b>CINEMAROOM</b></a></blockquote>"
+        "<blockquote>⚡︎ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ:</b> <a href='https://t.me/CinemaRoom'><b>ᴄɪɴᴇᴍᴀʀᴏᴏᴍ</b></a></blockquote>"
     )
     return "\n\n".join(lines)
 
@@ -760,7 +760,7 @@ async def _build_autopost_buttons(items: list, target_channel=None) -> InlineKey
                 season = it.get('season')
                 fid = it['file_id']
                 btn = await _make_post_file_button(
-                    _unicode_bold_label(f"Full Season Pack ({('S'+format(season, '02d')) if season is not None else 'Episodes'} {q_lbl})"),
+                    _unicode_bold_label(f"𝙵𝚄𝙻𝙻 𝚂𝙴𝙰𝚂𝙾𝙽 𝙿𝙰𝙲𝙺 ({('S'+format(season, '02d')) if season is not None else 'Episodes'} {q_lbl})"),
                     bot_username,
                     fid,
                     target_channel=target_channel,
@@ -1179,9 +1179,9 @@ def _render_creatpost_control_ui(draft_id: str) -> tuple[str, InlineKeyboardMark
             rows.append(q_bulk_row)
 
     rows.append([
-        InlineKeyboardButton("Select Channel", callback_data=f"cp_chmenu#{draft_id}"),
+        InlineKeyboardButton("SELECT CHANNEL", callback_data=f"cp_chmenu#{draft_id}"),
         InlineKeyboardButton(
-            "Poster: ON" if draft.get('use_poster') else "Poster: OFF",
+            "POSTER: ON" if draft.get('use_poster') else "POSTER: OFF",
             callback_data=f"cp_poster#{draft_id}",
         ),
     ])
@@ -1206,7 +1206,7 @@ async def create_manual_post_cmd(bot: Client, message):
         )
 
     raw_query = message.text.split(None, 1)[1].strip()
-    sts = await message.reply(f"🔍 Searching database for <code>{raw_query}</code>...")
+    sts = await message.reply(f"🔍 𝐒𝐄𝐀𝐑𝐂𝐇𝐈𝐍𝐆 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄 𝐅𝐎𝐑 <code>{raw_query}</code>...")
 
     season_match = SEASON_ONLY_RE.search(raw_query)
     target_season = int(season_match.group(1) or season_match.group(2)) if season_match else None
@@ -1215,12 +1215,12 @@ async def create_manual_post_cmd(bot: Client, message):
 
     db_filter = _build_regex_filter(title_query)
     if not db_filter:
-        return await sts.edit("❌ Invalid search query.")
+        return await sts.edit("❌ 𝐈𝐍𝐕𝐀𝐋𝐈𝐃 𝐒𝐄𝐀𝐑𝐂𝐇 𝐐𝐔𝐄𝐑𝐘.")
 
     cursor = Media.collection.find(db_filter).limit(300)
     docs = await cursor.to_list(length=300)
     if not docs:
-        return await sts.edit(f"❌ Database mein <code>{raw_query}</code> ke liye koi file nahi mili.")
+        return await sts.edit(f"❌ 𝐅𝐈𝐋𝐄 𝐍𝐎𝐓 𝐅𝐎𝐔𝐍𝐃 𝐈𝐍 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄 𝐅𝐎𝐑 <code>{raw_query}</code>.")
 
     parsed_items = []
     for d in docs:
@@ -1237,7 +1237,7 @@ async def create_manual_post_cmd(bot: Client, message):
 
     if not parsed_items:
         return await sts.edit(
-            f"❌ <code>{title_query}</code> ke Season {target_season:02d} ki koi file database mein nahi mili."
+            f"❌ 𝐅𝐈𝐋𝐄 𝐍𝐎𝐓 𝐅𝐎𝐔𝐍𝐃 𝐈𝐍 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄 𝐅𝐎𝐑 <code>{title_query}</code> 𝐒𝐄𝐀𝐒𝐎𝐍 {target_season:02d}."
         )
 
     if target_season is None:
