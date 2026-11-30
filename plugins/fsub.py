@@ -137,7 +137,7 @@ async def build_fsub_status_payload(bot: Client, user_id: int, file_id=False, mo
 
     header = (
         "<b>» 𝗝𝗢𝗜𝗡 𝗔𝗟𝗟 𝗧𝗛𝗘 𝗖𝗛𝗔𝗡𝗡𝗘𝗟𝗦 𝗕𝗘𝗟𝗢𝗪</b>\n\n"
-        "<b>» 𝗧𝗛𝗔𝗡 𝗖𝗟𝗜𝗖𝗞 "𝗧𝗥𝗬 𝗔𝗚𝗔𝗜𝗡" 𝗕𝗨𝗧𝗧𝗢𝗡.</b>\n\n"
+        "<b>» 𝗧𝗛𝗔𝗡 𝗖𝗟𝗜𝗖𝗞 𝗧𝗥𝗬 𝗔𝗚𝗔𝗜𝗡 𝗕𝗨𝗧𝗧𝗢𝗡.</b>\n\n"
     )
     text = header + "\n".join(status_lines)
 
